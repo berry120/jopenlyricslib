@@ -280,10 +280,10 @@ public class OpenLyricsWriter {
         Element authorsElement = this.doc.createElement("authors");
 
         // Gather authors
-        List<Locale> titleLocales = this.ol.getProperties().getTitleProperty().getTitleLocales();
-        for (int i = 0; i < titleLocales.size(); i++) {
+        List<String> authors = this.ol.getProperties().getAuthors();
+        for (int i = 0; i < authors.size(); i++) {
             Element authorElement = this.doc.createElement("author");
-            authorElement.appendChild(this.doc.createTextNode(this.ol.getProperties().getTitleProperty().getTitle(titleLocales.get(i))));
+            authorElement.appendChild(this.doc.createTextNode(authors.get(i)));
             authorsElement.appendChild(authorElement);
         }
 
