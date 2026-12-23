@@ -154,9 +154,15 @@ public class OpenLyricsWriter {
         properties.appendChild(this.getCopyright());
         properties.appendChild(this.getComments());
         properties.appendChild(this.getVerseOrder());
-        properties.appendChild(this.getKey());
-        properties.appendChild(this.getPublisher());
-        properties.appendChild(this.getTempo());
+        if (this.ol.getProperties().getKey() != null && !this.ol.getProperties().getKey().isEmpty()) {
+            properties.appendChild(this.getKey());
+        }
+        if (this.ol.getProperties().getPublisher() != null && !this.ol.getProperties().getPublisher().isEmpty()) {
+            properties.appendChild(this.getPublisher());
+        }
+        if (this.ol.getProperties().getTempo() != null) {
+            properties.appendChild(this.getTempo());
+        }
 
         return properties;
     }
@@ -303,7 +309,7 @@ public class OpenLyricsWriter {
         List<Locale> titleLocales = this.ol.getProperties().getTitleProperty().getTitleLocales();
         for (int i = 0; i < titleLocales.size(); i++) {
             Element titleElement = this.doc.createElement("title");
-            titleElement.setAttribute("lang", titleLocales.get(i).getLanguage());
+            titleElement.setAttribute("lang", titleLocales.get(i).toLanguageTag());
             titleElement.appendChild(this.doc.createTextNode(this.ol.getProperties().getTitleProperty().getTitle(titleLocales.get(i))));
             titlesElement.appendChild(titleElement);
         }

@@ -5,6 +5,14 @@
     <artifactId>jopenlyrics</artifactId>
     <version>2.0</version>
     <packaging>jar</packaging>
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
     <name>JOpenLyrics</name>
     <url>https://github.com/berry120/jopenlyricslib</url>
     <description>A Java library for reading / writing openlyrics XML files.</description>
@@ -41,6 +49,7 @@
     </developers>
     <build>
         <sourceDirectory>${project.basedir}/src</sourceDirectory>
+        <testSourceDirectory>${project.basedir}/test</testSourceDirectory>
         <plugins>
             <plugin>
                 <artifactId>maven-source-plugin</artifactId>

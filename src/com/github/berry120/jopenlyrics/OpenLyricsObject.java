@@ -310,10 +310,8 @@ public class OpenLyricsObject {
                     Element titleNode = (Element) titleList.item(i);
                     String lang = titleNode.getAttribute("lang");
                     Locale locale = null;
-                    if (lang.contains("-")) {
-                        locale = new Locale(lang.split("-")[0], lang.split("-")[1]);
-                    } else if (!lang.equals("")) {
-                        locale = new Locale(lang);
+                    if (!lang.equals("")) {
+                        locale = Locale.forLanguageTag(lang);
                     } else {
                         locale = Locale.getDefault();
                     }
