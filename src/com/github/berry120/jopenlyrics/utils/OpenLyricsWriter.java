@@ -353,7 +353,7 @@ public class OpenLyricsWriter {
 
                     // Add chord to DOM
                     Element chordElement = this.doc.createElement("chord");
-                    chordElement.setAttribute("name", chord.getRoot()); // XXX: Needs a proper chord render
+                    chordElement.setAttribute("name", chord.getName());
                     linesElement.appendChild(chordElement);
                 }
                 // Add the rest of the text left after chords.

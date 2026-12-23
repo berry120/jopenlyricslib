@@ -59,6 +59,7 @@ public class Chord {
     private int add;                 // Added tone chord.
     private boolean isMinor = false; // Is minor.
     private String bass;             // Bass line, if any. Optional.
+    private String suffix;           // Original notation after the root and accidental.
 
     // OpenLyricsProperties and flags
     private int offset = 0;    // Positioning symbol offset from the beginning of the string line.
@@ -83,6 +84,11 @@ public class Chord {
     public String getRoot() {
         // Circular shift
         return this.root;
+    }
+
+    /** Return the chord notation, including its current root and original suffix. */
+    public String getName() {
+        return root + (alteration == null ? "" : alteration) + suffix;
     }
 
     /**
@@ -180,6 +186,9 @@ public class Chord {
         if (chord.equals("")) {
             throw new ChordException("Chord cannot be empty.");
         }
+
+        int suffixStart = chord.length() > 1 && (chord.charAt(1) == '#' || chord.charAt(1) == 'b') ? 2 : 1;
+        this.suffix = chord.substring(suffixStart);
 
         // Alter notation
         chord = chord.replace("+", "aug").replace("-", "dim");

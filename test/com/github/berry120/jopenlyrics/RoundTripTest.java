@@ -33,6 +33,21 @@ public class RoundTripTest {
         new OpenLyricsObject("<!DOCTYPE song [<!ENTITY x SYSTEM 'file:///nonexistent'>]><song>&x;</song>");
     }
 
+    @Test public void preservesChordNotationAndTransposedRoot() throws Exception {
+        String[] names = {"C#m7/G#", "Bbmaj7", "F+", "Dadd9", "Gsus4"};
+        for (String name : names) {
+            String song = SONG.replace("name='C'", "name='" + name + "'");
+            File file = File.createTempFile("openlyrics", ".xml");
+            try {
+                new OpenLyricsWriter(new OpenLyricsObject(song)).writeToFile(file, true);
+                assertEquals(name, new OpenLyricsObject(file).getVerses().get(0).getLines().get(0).getChords().get(0).getName());
+            } finally { Files.deleteIfExists(file.toPath()); }
+        }
+        Chord chord = new Chord("Cm7/G");
+        chord.transpose(2);
+        assertEquals("Dm7/G", chord.getName());
+    }
+
     @Test(expected = OpenLyricsWriter.OpenLyricsWriterFileExistsException.class)
     public void refusesOverwrite() throws Exception {
         File file = File.createTempFile("openlyrics", ".xml");
