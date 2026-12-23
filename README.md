@@ -31,8 +31,7 @@ Export and import still limited.
 But if you find something missing, feel free to contribute patches. :-)
 
 The model covers selected properties, verses, lines and chords; it does not
-preserve every OpenLyrics element or attribute. Chord export currently writes
-only the root, and whitespace around chord positions may not round-trip exactly.
+preserve every OpenLyrics element or attribute.
 Test representative files before using it to convert an existing collection.
 
 

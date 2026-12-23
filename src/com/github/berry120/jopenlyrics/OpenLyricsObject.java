@@ -379,7 +379,7 @@ public class OpenLyricsObject {
                 } else if (textElement.getNodeName().equals("chord")) {
                     try {
                         Chord chord = new Chord(((Element) textElement).getAttribute("name"));
-                        chord.setLineOffset(textLine.toString().trim().length()); // Skip spaces
+                        chord.setLineOffset(textLine.length());
                         line.addChord(chord);
                     } catch (OpenLyricsException ex) {
                         Logger.getLogger(OpenLyricsObject.class.getName()).log(Level.SEVERE, null, ex);

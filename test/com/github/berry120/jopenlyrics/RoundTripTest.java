@@ -48,6 +48,23 @@ public class RoundTripTest {
         assertEquals("Dm7/G", chord.getName());
     }
 
+    @Test public void preservesWhitespaceAndChordPositions() throws Exception {
+        String song = SONG.replace("Hello <chord name='C'/>world", "  Hello  <chord name='C'/> world <chord name='G'/> ");
+        OpenLyricsObject original = new OpenLyricsObject(song);
+        VerseLine line = original.getVerses().get(0).getLines().get(0);
+        assertEquals("  Hello   world  ", line.getText());
+        assertEquals(9, line.getChords().get(0).getLineOffset());
+        assertEquals(16, line.getChords().get(1).getLineOffset());
+        File file = File.createTempFile("openlyrics", ".xml");
+        try {
+            new OpenLyricsWriter(original).writeToFile(file, true);
+            VerseLine result = new OpenLyricsObject(file).getVerses().get(0).getLines().get(0);
+            assertEquals(line.getText(), result.getText());
+            assertEquals(9, result.getChords().get(0).getLineOffset());
+            assertEquals(16, result.getChords().get(1).getLineOffset());
+        } finally { Files.deleteIfExists(file.toPath()); }
+    }
+
     @Test(expected = OpenLyricsWriter.OpenLyricsWriterFileExistsException.class)
     public void refusesOverwrite() throws Exception {
         File file = File.createTempFile("openlyrics", ".xml");
