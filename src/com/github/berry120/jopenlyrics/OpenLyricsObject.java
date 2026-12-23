@@ -48,6 +48,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.XMLConstants;
 import javax.xml.parsers.ParserConfigurationException;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -85,7 +87,7 @@ public class OpenLyricsObject {
                    SAXException,
                    IOException,
                    OpenLyricsException {
-        this(DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(new InputSource(new StringReader(source))));
+        this(newSecureBuilder().parse(new InputSource(new StringReader(source))));
     }
 
     /**
@@ -101,7 +103,7 @@ public class OpenLyricsObject {
                    SAXException,
                    IOException,
                    OpenLyricsException {
-        this(DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(source));
+        this(newSecureBuilder().parse(source));
     }
 
     /**
@@ -117,7 +119,18 @@ public class OpenLyricsObject {
                    SAXException,
                    IOException,
                    OpenLyricsException {
-        this(DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(source));
+        this(newSecureBuilder().parse(source));
+    }
+
+    private static DocumentBuilder newSecureBuilder() throws ParserConfigurationException {
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+        factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+        factory.setXIncludeAware(false);
+        factory.setExpandEntityReferences(false);
+        return factory.newDocumentBuilder();
     }
     
     private OpenLyricsObject(Document source)
