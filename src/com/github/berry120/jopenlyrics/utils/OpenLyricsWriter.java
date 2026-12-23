@@ -119,8 +119,7 @@ public class OpenLyricsWriter {
         DOMSource source = new DOMSource(this.doc);
         StreamResult result = new StreamResult(xfile);
 
-        //transformer.transform(source, result);
-        transformer.transform(source, new StreamResult(System.out));
+        transformer.transform(source, result);
     }
 
 
