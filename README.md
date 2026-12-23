@@ -7,6 +7,9 @@ Generic library with OpenLyrics parser and writer for Java.
 Library is used for parsing OpenLyrics XML into a complex Java POJO
 and contains utilities to export the result back.
 
+The library targets Java 8 and later. Build and run its tests with `mvn verify`.
+XML documents containing a DOCTYPE are rejected.
+
 Usage
 -----
 
@@ -26,6 +29,11 @@ Limitations
 -----------
 Export and import still limited.
 But if you find something missing, feel free to contribute patches. :-)
+
+The model covers selected properties, verses, lines and chords; it does not
+preserve every OpenLyrics element or attribute. Chord export currently writes
+only the root, and whitespace around chord positions may not round-trip exactly.
+Test representative files before using it to convert an existing collection.
 
 
 Further Direction
